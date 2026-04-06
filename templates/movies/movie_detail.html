@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            {% if movie.image %}
+            <img src="{{ movie.image.url }}" class="movie-poster-full w-100 rounded-top mb-3" alt="{{ movie.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h2 class="card-title mb-3">{{ movie.title }}</h2>
+                <p class="text-muted mb-1">
+                    🗓️ Год выпуска: {{ movie.release_year }} &nbsp; | &nbsp;
+                    🎭 Жанры:
+{% for category in movie.categories.all %}
+    <span class="badge bg-secondary me-1">{{ category.name }}</span>
+{% empty %}
+    <span class="text-muted">Жанры не указаны</span>
+{% endfor %}
+
+                </p>
+                <p class="mt-2">{{ movie.description }}</p>
+<div class="rating-container">
+    {% if average_rating %}
+        <p><strong>Средняя оценка:</strong> {{ average_rating|floatformat:1 }} / 5</p>
+    {% else %}
+        <p class="text-muted">Фильм пока никто не оценил.</p>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+        <form method="POST">
+            {% csrf_token %}
+            {{ rating_form.value.label_tag }}
+            <div class="mt-2">
+                {% for radio in rating_form.value %}
+                    <div class="form-check form-check-inline">
+                        {{ radio.tag }}
+                        <label class="form-check-label">{{ radio.choice_label }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" name="rate_submit" class="rating-submit-btn mt-3">Оценить</button>
+        </form>
+    {% else %}
+        <p class="text-muted">Войдите, чтобы оценить фильм.</p>
+    {% endif %}
+</div>
+
+                {% if movie.video %}
+                    <div class="mt-4">
+                        <h5>🎬 Смотреть онлайн:</h5>
+                        <div class="ratio ratio-16x9 rounded overflow-hidden border shadow-sm">
+                            <video controls>
+                                <source src="{{ movie.video.url }}" type="video/mp4">
+                                Ваш браузер не поддерживает воспроизведение видео.
+                            </video>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Комментарии -->
+        <div class="bg-light p-4 rounded shadow-sm">
+            <h5 class="mb-4"><i class="bi bi-chat-dots"></i> Комментарии</h5>
+
+            {% if user.is_authenticated %}
+                <form method="post" class="mb-4">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.content }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">💬 Оставить комментарий</button>
+                </form>
+            {% else %}
+                <p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+            {% endif %}
+
+            {% for comment in comments %}
+    <div class="mb-3 p-3 bg-white border rounded">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ comment.user.username }}</strong>
+                <span class="text-muted small">— {{ comment.created_at|date:"d.m.Y H:i" }}</span>
+            </div>
+            {% if comment.user == user %}
+    <div class="btn-group">
+        <form method="post" action="{% url 'delete_comment' comment.id %}" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger" title="Удалить">
+                <i class="bi bi-trash"></i> <!-- корзина -->
+            </button>
+        </form>
+        <a href="{% url 'edit_comment' comment.id %}" class="btn btn-sm btn-outline-primary" title="Редактировать">
+            <i class="bi bi-pencil"></i> <!-- карандаш -->
+        </a>
+    </div>
+{% endif %}
+        
+        </div>
+        <p class="mb-0 mt-1">{{ comment.content }}</p>
+    </div>
+{% endfor %}
+{% if related_movies %}
+<hr class="my-5">
+<h5 class="mb-4">🎞 Похожие фильмы</h5>
+<div class="row">
+    {% for rm in related_movies %}
+        <div class="col-md-4 col-sm-6 mb-4">
+            <a href="{% url 'movie_detail' rm.pk %}" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                    {% if rm.image %}
+                        <img src="{{ rm.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ rm.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">{{ rm.title }}</h6>
+                        <p class="card-text small text-muted">{{ rm.description|truncatechars:80 }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

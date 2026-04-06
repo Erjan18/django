@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="GET" class="d-flex flex-column flex-md-row gap-2 mb-4">
+    <input type="text" name="q" class="form-control" placeholder="Поиск...">
+    <select name="category" class="form-select">
+        <option value="">Все жанры</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-primary">Найти</button>
+</form>
+
+<h4 class="mb-3">🎯 Рекомендуемое</h4>
+<div class="row mb-4">
+    {% for movie in recommended %}
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <a href="{% url 'movie_detail' movie.pk %}" class="text-decoration-none text-dark">
+    <div class="card h-100">
+        {% if movie.image %}
+            <img src="{{ movie.image.url }}" class="card-img-top" alt="{{ movie.title }}">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title">{{ movie.title }}</h5>
+            <p class="card-text">{{ movie.description|truncatechars:100 }}</p>
+        </div>
+    </div>
+</a>
+
+        </div>
+    {% endfor %}
+</div>
+
+
+<h4>🎬 Все фильмы</h4>
+<div class="row">
+    {% for movie in movies %}
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'movie_detail' movie.pk %}" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                    {% if movie.image %}
+                        <img src="{{ movie.image.url }}" class="card-img-top" alt="{{ movie.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie.title }}</h5>
+                        <p class="card-text">{{ movie.description|truncatechars:100 }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning text-center" role="alert">
+                🧐 Фильмы не найдены по вашему запросу
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<!-- jQuery + jQuery UI (автокомплит) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+<script>
+$(function() {
+    $('input[name="q"]').autocomplete({
+        source: "{% url 'ajax_movie_search' %}",
+        minLength: 2
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+body {
+    background-color: #f2f4f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* 🔥 Карточки фильмов */
+.card {
+    background: #ffffff;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* 🎯 Блок "Рекомендуемое" */
+h4.mb-3 {
+    font-weight: bold;
+    border-left: 6px solid #007bff;
+    padding-left: 12px;
+}
+
+/* 🎬 Заголовок */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 📦 Текст описания */
+.card-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* 🔍 Поисковая форма */
+form.d-flex input[type="text"],
+form.d-flex select {
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+}
+
+form.d-flex button.btn-primary {
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #007bff, #0056d2);
+    border: none;
+    transition: background 0.3s ease;
+}
+
+form.d-flex button.btn-primary:hover {
+    background: linear-gradient(45deg, #0056d2, #003ca0);
+}
+
+/* 🚨 Сообщение "Фильмы не найдены" */
+.alert-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    font-weight: 500;
+}
+.rating-wrapper {
+    margin: 20px 0;
+}
+
+.rating-wrapper .form-check {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.rating-wrapper .form-check-input {
+    margin-top: 0;
+}
+
+.btn-rate {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: bold;
+    border: 1px solid #e0a800;
+    transition: 0.3s;
+}
+
+.btn-rate:hover {
+    background-color: #e0a800;
+    color: #fff;
+}
+.rating-container {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+.rating-container legend {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.rating-container .form-check {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.rating-submit-btn {
+    background: linear-gradient(45deg, #ffc107, #ff9800);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.rating-submit-btn:hover {
+    background: linear-gradient(45deg, #ff9800, #ff6f00);
+    color: #fff;
+}
